@@ -60,11 +60,23 @@ fun subst_c(pred)(new, Empty)
     else Cons(head, subst_c(pred)(new, tail));
 
 (* We need to simplify... *)
-fun combine(Empty, Empty)
+fun combine_longer(Empty, Empty)
   = Empty
-  | combine(Empty, Cons(b, l2))
-  = Cons(b, 12)
-  | combine(Cons(a, l1), Empty)
+  | combine_longer(Empty, Cons(b, l2))
+  = Cons(b, l2)
+  | combine_longer(Cons(a, l1), Empty)
   = Cons(a, l1)
-  | combine(Cons(a, l1), Cons(b, l2))
-  = Cons(a, combine(l1, Cons(b, l2));
+  | combine_longer(Cons(a, l1), Cons(b, l2))
+  = Cons(a, combine_longer(l1, Cons(b, l2)));
+
+(* To simplify, we need to make sure every case is covered but in fewer
+* patterns. I couldn't figure out how to do it, but here's what the book
+* had: *)
+fun combine(Empty, l2)
+  = l2
+  | combine(Cons(a, l1), l2)
+  = Cons(a, combine(l1, l2));
+(* The first case covers the first two cases in the original function and the
+* last case covers the last two. It works because l2 is either Empty (the
+* first case), or a list (the second case). The third case is covered in the
+* second one in the new function because, once again, l2 can be a list or Empty. *)
