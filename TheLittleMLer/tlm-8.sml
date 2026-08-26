@@ -70,7 +70,7 @@ fun combine_longer(Empty, Empty)
   = Cons(a, combine_longer(l1, Cons(b, l2)));
 
 (* To simplify, we need to make sure every case is covered but in fewer
-* patterns. I couldn't figure out how to do it, but here's what the book
+* patterns. I couldn't figure out how to do it, so here's what the book
 * had: *)
 fun combine(Empty, l2)
   = l2
@@ -80,3 +80,10 @@ fun combine(Empty, l2)
 * last case covers the last two. It works because l2 is either Empty (the
 * first case), or a list (the second case). The third case is covered in the
 * second one in the new function because, once again, l2 can be a list or Empty. *)
+
+(* combine_c is a function that takes a list and returns a function that takes a
+* list and returns the combination of both lists *)
+fun combine_c(Empty)(l2)
+  = l2
+  | combine_c(Cons(a, l1))(l2)
+  = Cons(a, combine_c(l1)(l2));
