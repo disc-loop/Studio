@@ -24,12 +24,10 @@ fun where_is(Empty)
 
 (* We just need another function to count the depth *)
 fun where_is_bacon(list)
-  = count_depth(list, false, 0)
-and count_depth(Empty, found, depth)
-  = if found
-    then depth
-    else 0
-  | count_depth(Cons(head, tail), found, depth)
+  = count_depth(list, 1)
+and count_depth(Empty, _)
+  = 0
+  | count_depth(Cons(head, tail), depth)
   = if is_bacon(head)
-    then count_depth(Empty, true, depth+1)
-    else count_depth(tail, false, depth+1);
+    then depth
+    else count_depth(tail, depth+1);
