@@ -31,3 +31,23 @@ and count_depth(Empty, _)
   = if is_bacon(head)
     then depth
     else count_depth(tail, depth+1);
+
+exception Out_of_range
+fun item_at(_, Empty)
+  = raise Out_of_range
+  | item_at(i, Cons(head, tail))
+  = if (i = 1)
+    then head
+    else item_at(i-1, tail);
+
+(* find searches for Bacon within a bacon_or_index list
+* by looking at the ith item in the list. If it's Bacon,
+* it returns the index. If it's an Index, it searches again,
+* this time using that index. If the list is empty, it
+* raises an Out_of_range exception. *)
+fun find(i, l)
+  = check(i, l, item_at(i, l))
+and check(i, l, Bacon)
+  = i
+  | check(_, l, Index(n))
+  = find(n, l);
