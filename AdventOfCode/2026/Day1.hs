@@ -12,6 +12,10 @@ main = do
   -- read in value for ls
   print $ product $ n `mostFrequentElements` ls
 
+-- TODO: reads the value for n from the program args
+
+-- TODO: reads the value of the list from a file
+
 -- counts the frequency of elements in a list
 type FrequencyCounter a = [(a, Int)]
 
