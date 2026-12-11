@@ -1,3 +1,4 @@
+import System.Environment (getArgs)
 import Data.Map as Map
 import Data.Function ( (&) )
 import Data.List ( sortOn )
@@ -5,10 +6,11 @@ import Data.Ord ( Down(..) )
 
 -- prints the product of the n most frequent numbers in a list
 main :: IO ()
-main
-  = print
-  $ product
-  $ 3 `mostFrequentElements` [1, 2, 2, 3, 1, 3, 5, 7, 5]
+main = do
+  args <- getArgs
+  n <- read $ head args
+  -- read in value for ls
+  print $ product $ n `mostFrequentElements` ls
 
 -- counts the frequency of elements in a list
 type FrequencyCounter a = [(a, Int)]
